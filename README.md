@@ -1,73 +1,96 @@
-# React + TypeScript + Vite
+# 🌙 React + Tailwind Theme Toggler
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A tiny capstone project I built while learning React and Tailwind CSS — fully from docs, step by step.
 
-Currently, two official plugins are available:
+This is a simple **light/dark mode toggle app** using React state and Tailwind’s `dark:` utilities. Small project, but a solid foundation before building something bigger, inshaAllah.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* Toggle between **Light 🌞 / Dark 🌙 mode**
+* Uses **React `useState` + `useEffect`**
+* Tailwind CSS **dark mode (class-based)**
+* Clean and minimal UI
+* Beginner-friendly structure
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧠 What I Learned
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* How to use `useState` to manage UI state
+* How `useEffect` syncs state with the DOM
+* How Tailwind’s `dark:` variant works
+* How `document.documentElement.classList` controls global theme
+* Difference between **DOM manipulation vs React state-driven UI**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ⚙️ How It Works
+
+1. React state (`dark`) tracks current theme
+2. On toggle:
+
+   * State changes (`true/false`)
+3. `useEffect` runs:
+
+   * Adds/removes `dark` class on `<html>`
+4. Tailwind applies styles like:
+
+   ```html
+   bg-white dark:bg-black
+   ```
+
+---
+
+## 📦 Tech Stack
+
+* React
+* Tailwind CSS
+
+---
+
+## 🛠️ Setup
+
+```bash
+git clone <your-repo-link>
+cd <your-repo-name>
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📸 Preview
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+> Simple UI with a toggle button and dynamic background/text color
+
+---
+
+## 🎯 Purpose
+
+This project is a **practice step** — a small checkpoint before building larger, more complex applications.
+
+> “Start small, understand deeply, then build big.”
+
+---
+
+## 🔥 Next Steps
+
+* Add **localStorage** to persist theme
+* Add **system theme detection**
+* Convert into a **Next.js app**
+* Build a full **design system**
+
+---
+
+## 🤲 Note
+
+Built with intention to learn properly, not just copy-paste.
+InshaAllah, bigger and more powerful projects are coming next.
+
+---
+
+## 📜 License
+
+Open for learning and inspiration.
